@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baggage Routing Console</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Airport operations</p>
+                <h1>Baggage Routing Console</h1>
+            </div>
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <span id="systemStatus">System operational</span>
+            </div>
+        </header>
+
+        <section class="dashboard">
+            <aside class="control-panel">
+                <h2>Bag Input</h2>
+                <form id="bagForm">
+                    <label>
+                        Bag ID
+                        <input id="bagId" type="text" value="B105" required>
+                    </label>
+
+                    <label>
+                        Destination lane
+                        <select id="destination">
+                            <option value="A">Lane A</option>
+                            <option value="B">Lane B</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Priority
+                        <select id="priority">
+                            <option value="NORMAL">Normal</option>
+                            <option value="PRIORITY">Priority</option>
+                        </select>
+                    </label>
+
+                    <button class="primary-button" type="submit">
+                        Detect &amp; Route Bag
+                    </button>
+                </form>
+
+                <div class="settings">
+                    <h2>Conveyor</h2>
+                    <label class="toggle-row">
+                        <span>
+                            Belt segment
+                            <strong id="beltText">Ready</strong>
+                        </span>
+                        <input id="beltToggle" type="checkbox" checked>
+                    </label>
+
+                    <label>
+                        Buffer capacity
+                        <input id="bufferCapacity" type="number" min="0" max="20" value="2">
+                    </label>
+
+                    <button id="retryButton" class="secondary-button" type="button">
+                        Retry Buffered Bags
+                    </button>
+                    <button id="resetButton" class="text-button" type="button">
+                        Reset Simulation
+                    </button>
+                </div>
+            </aside>
+
+            <section class="monitor">
+                <div class="metrics">
+                    <article>
+                        <span>Processed</span>
+                        <strong id="processedCount">0</strong>
+                    </article>
+                    <article>
+                        <span>Accepted</span>
+                        <strong id="acceptedCount">0</strong>
+                    </article>
+                    <article>
+                        <span>Buffered</span>
+                        <strong id="bufferedCount">0</strong>
+                    </article>
+                    <article>
+                        <span>Rejected</span>
+                        <strong id="rejectedCount">0</strong>
+                    </article>
+                </div>
+
+                <div class="routing-map">
+                    <div class="sensor-node">
+                        <div class="node-icon">ID</div>
+                        <span>Sensor</span>
+                    </div>
+
+                    <div class="belt">
+                        <span class="belt-arrow"></span>
+                        <span class="belt-label">Conveyor Belt</span>
+                    </div>
+
+                    <div class="router-node">
+                        <div class="node-icon router-icon">R</div>
+                        <span>Router</span>
+                    </div>
+
+                    <div class="lane-area">
+                        <div class="lane" data-lane="A">
+                            <div class="lane-header">
+                                <h3>Lane A</h3>
+                                <span id="laneACount">0 / 1</span>
+                            </div>
+                            <div class="lane-bags" id="laneABags"></div>
+                        </div>
+                        <div class="lane" data-lane="B">
+                            <div class="lane-header">
+                                <h3>Lane B</h3>
+                                <span id="laneBCount">0 / 2</span>
+                            </div>
+                            <div class="lane-bags" id="laneBBags"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="activity">
+                    <div class="activity-header">
+                        <h2>Activity Log</h2>
+                        <button id="clearLogButton" class="text-button" type="button">Clear</button>
+                    </div>
+                    <div id="activityLog" class="activity-log" aria-live="polite"></div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

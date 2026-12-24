@@ -43,6 +43,19 @@ src/
 
 ## How to Run
 
+Open `index.html` directly in a browser, or start a local server:
+
+```bash
+python -m http.server 8000
+```
+
+Then visit `http://localhost:8000`.
+
+The web interface provides bag input, lane capacity visualization, conveyor controls,
+priority buffering, duplicate detection, retries, and an activity log.
+
+### Java simulation
+
 Compile:
 
 ```bash
