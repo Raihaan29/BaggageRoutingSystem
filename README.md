@@ -54,7 +54,3 @@ Execute:
 ```bash
 java -cp out Main
 ```
-
-## Author
-
-Your Name
