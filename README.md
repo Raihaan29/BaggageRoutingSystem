@@ -1,0 +1,60 @@
+# Baggage Routing System
+
+## Overview
+A Java-based baggage routing simulation that automatically routes baggage to destination lanes based on destination and priority.
+
+## Features
+
+- Object-oriented Java implementation.
+- Bag identification and duplicate detection.
+- Priority-based baggage buffering.
+- Destination lane capacity management.
+- Conveyor belt readiness monitoring.
+- Automatic retry of buffered baggage.
+- Sensor-based baggage detection.
+
+## Technologies Used
+
+- Java
+- Object-Oriented Programming (OOP)
+- Java Collections Framework
+- PriorityQueue
+- HashMap
+- HashSet
+- Queue
+
+## Project Structure
+
+```
+src/
+├── Main.java
+├── model/
+│   ├── Bag.java
+│   └── Priority.java
+├── conveyor/
+│   ├── BeltSegment.java
+│   └── Diverter.java
+├── lane/
+│   └── DestinationLane.java
+└── routing/
+    ├── BaggageRouter.java
+    └── Sensor.java
+```
+
+## How to Run
+
+Compile:
+
+```bash
+javac -d out (Get-ChildItem -Recurse -Filter *.java src).FullName
+```
+
+Execute:
+
+```bash
+java -cp out Main
+```
+
+## Author
+
+Your Name
